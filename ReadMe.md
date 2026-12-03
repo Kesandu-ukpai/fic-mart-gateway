@@ -1,0 +1,1 @@
+a payment gateway for a fictional shop (FicMart) that sits in front of a mock bank. will update it as i build
