@@ -10,13 +10,39 @@ a payment gateway for a fictional shop (FicMart) that sits in front of a mock ba
 * The expired card was rejected as expired.
 
 **State machine**
-Authorized: allowed next = capture, void
-            forbidden = refund
-            refund attempt gets: "payment must be captured before it can be refunded"
-Captured: allowed next  = refund
-         forbidden = void
-         void attempts gets: "payment is already completed"
-Refunded: allowed next = 
-        forbidden = void, authorization
-Void = allowed next = 
-        forbidden = capture, refund, athorization
+PENDING      (receipt created, bank hasn't answered yet; only the gateway moves it)
+  allowed:   none from outside. Gateway moves it to AUTHORIZED if bank approves,
+             or FAILED if bank refuses
+  error:     "payment is still being processed"
+
+AUTHORIZED   (funds held, not charged)
+  allowed:   capture, void
+  forbidden: authorize again, refund
+  error:     refund -> "payment must be captured before it can be refunded"
+             authorize -> "payment is already authorized"
+
+CAPTURED     (card charged)
+  allowed:   refund
+  forbidden: authorize, capture, void
+  error:     "payment is already captured"
+
+REFUNDED     (dead end)
+  allowed:   nothing
+  error:     "payment was already refunded"
+
+VOIDED       (dead end)
+  allowed:   nothing
+  error:     "payment was voided"
+
+FAILED       (dead end, bank refused: insufficient funds, expired card)
+  allowed:   nothing
+  error:     "payment was declined"
+
+
+**OUR FLOW**
+* FicMart's request arrives.
+* Save a PENDING receipt, including the key you'll send the bank.
+* Call the bank with that key.
+* Bank answers.
+* Update the receipt to AUTHORIZED or FAILED.
+* Reply to FicMart.
