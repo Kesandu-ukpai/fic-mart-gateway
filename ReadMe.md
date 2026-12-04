@@ -46,3 +46,13 @@ FAILED       (dead end, bank refused: insufficient funds, expired card)
 * Bank answers.
 * Update the receipt to AUTHORIZED or FAILED.
 * Reply to FicMart.
+
+**POINT OF FAILURE AND WHAT HAPPENS**
+* *FicMart's request arrives*: Bad input, card fails, negative amount or a crash, return a 400, here a retry is fine, since nothing is saved.
+* *Save a PENDING recipt, including the key you'll send to the bank*: If there is a Db crash or failure while saving a retry is also fine.
+* *call the bank with that key*: in cases of timeout or something the key is savedd in the DB from the earlier process so retry with the saved key and leave the trasaction as PENDING, tell ficmart that the transaction is still in progress.
+* *Bank answers*: Approved save as AUTHORIZED, if not FAILED, for timmeout request leave as PENDING
+* *Update the reciept to Authorized or Failed*: Timeout or random 500, retry, use the key to get a replay from the bank using what you get back to either mark the transacction as success or failed, save the response to your db.
+* *Reply to Ficmart* reply is lost or crash, fic mart reply with its id key and we see it and provide the saved information, with no cal to the bank.
+
+**NOTE: WE USE PENDING FOR A TIMEDOUT TRANSACTION AND NOT FAILED BECAUSE WE DON'T KNOW THE ACTUAL STATE OF THE TRANSACTION. IT COULD HAVE SUCCEDED ON THE BANKS SIDE BUT WHILE OUR RECORD SHOWS FAILED, WHICH MEANS THAT THE BANK HAS APPROVED AND IS HOLDING THE MONEY WHILE OUR RECORD SAYS OTHERWISE. SO FOR A SITUATINOO WE CANNOT CONFIRM YET PENDING GIVE US TIME TO VERIFY THE STATE OF THE TRANSACTION.**
