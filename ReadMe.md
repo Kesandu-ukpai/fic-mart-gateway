@@ -58,4 +58,9 @@ FAILED       (dead end, bank refused: insufficient funds, expired card)
 **NOTE: WE USE PENDING FOR A TIMEDOUT TRANSACTION AND NOT FAILED BECAUSE WE DON'T KNOW THE ACTUAL STATE OF THE TRANSACTION. IT COULD HAVE SUCCEDED ON THE BANKS SIDE BUT WHILE OUR RECORD SHOWS FAILED, WHICH MEANS THAT THE BANK HAS APPROVED AND IS HOLDING THE MONEY WHILE OUR RECORD SAYS OTHERWISE. SO FOR A SITUATINOO WE CANNOT CONFIRM YET PENDING GIVE US TIME TO VERIFY THE STATE OF THE TRANSACTION.**
 
 
+
+All right so this is how this schema makes sense to me based on the above flow.
+one **Payment** can have many operations(one to many), so **Payment** gets updated.
+**Payment_request** stores the idem keys so when it comes from ficmart we save and create a bank idem key to get authorize id, also save that in the **Payment_request**. Payment request is one to one, it is always generated for a new request.
+
 ![Payment gateway schema](Schema.PNG)
