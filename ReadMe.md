@@ -56,3 +56,6 @@ FAILED       (dead end, bank refused: insufficient funds, expired card)
 * *Reply to Ficmart* reply is lost or crash, fic mart reply with its id key and we see it and provide the saved information, with no cal to the bank.
 
 **NOTE: WE USE PENDING FOR A TIMEDOUT TRANSACTION AND NOT FAILED BECAUSE WE DON'T KNOW THE ACTUAL STATE OF THE TRANSACTION. IT COULD HAVE SUCCEDED ON THE BANKS SIDE BUT WHILE OUR RECORD SHOWS FAILED, WHICH MEANS THAT THE BANK HAS APPROVED AND IS HOLDING THE MONEY WHILE OUR RECORD SAYS OTHERWISE. SO FOR A SITUATINOO WE CANNOT CONFIRM YET PENDING GIVE US TIME TO VERIFY THE STATE OF THE TRANSACTION.**
+
+
+![Payment gateway schema](Schema.PNG)

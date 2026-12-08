@@ -8,7 +8,6 @@ CREATE TABLE receipt{
  status text required default PENDING
  created_at TIMESTAMP default CURRENT_TIMESTAMP
  updated_at TIMESTAMP default CURRENT_TIMESTAMP
-
 }
 
 
