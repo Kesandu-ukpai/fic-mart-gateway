@@ -38,6 +38,8 @@ FAILED       (dead end, bank refused: insufficient funds, expired card)
   allowed:   nothing
   error:     "payment was declined"
 
+EXPIRED
+
 
 **OUR FLOW**
 * FicMart's request arrives.

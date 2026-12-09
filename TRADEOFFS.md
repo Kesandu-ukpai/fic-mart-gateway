@@ -4,3 +4,5 @@
 **payments** handles the current state of the transaction(where is the money)
 **payment_request** handles the current request(what was i askedd to do(capture, authorize, refund etc))
 **payment_history** handles how the state changes over time(pending-authorizes-captured/void-refunded)
+3. initially had a order_id as unique but i changed it to a partial uniique constraint that only applies when there is a live payment still ongoing. but if there is a failed/captured transaction and the customer tries to repurchase or request that order again it would go through cause the former transaction has read its final state(failed/captured). if i had the unique directly on the order_id field, then even with failed they can't reorder that particular order again.
+4. Added an EXPIRED state cause the bamk expires authrization after 7 days.
