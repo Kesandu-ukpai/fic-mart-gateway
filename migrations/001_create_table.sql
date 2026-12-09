@@ -22,8 +22,10 @@ CREATE TABLE payment_request(
     ficmart_key TEXT NOT NULL,
     bank_key  TEXT UNIQUE NOT NULL,
     hashed_body TEXT NOT NULL,
-    operation TEXT NOT NULL,
-    status      TEXT DEFAULT 'IN_PROGRESS' NOT NULL,
+    operation TEXT NOT NULL
+        CHECK(status in('AUTHORIZE', 'CAPTURE', 'VOID', 'REFUND')),
+    status      TEXT DEFAULT 'IN_PROGRESS' NOT NULL
+        CHECK(status in('FAILED', 'SUCCESS')),
     response    TEXT ,
     created_at   TIMESTAMPTZ DEFAULT now() NOT NULL,
     UNIQUE(ficmart_key, operation)    
@@ -39,7 +41,7 @@ CREATE TABLE payment_history(
 );
 
 CREATE INDEX idx_payment_customer on payment(customer_id);
-CREATE UNIQUE INDEX only_one_order_id_per_order on payment(order_id) WHERE status NOT IN ('FAILED', 'VOIDED');
+CREATE UNIQUE INDEX only_one_order_id_per_order on payment(order_id) WHERE status NOT IN ('FAILED', 'VOIDED', 'EXPIRED');
 CREATE INDEX idx_payment_request_payment_ref on payment_request(payment_ref);
 CREATE INDEX idx_payment_history on payment_history(payment_ref);
 CREATE INDEX idx_payment_request_status_created_at on payment_request(status, created_at);
