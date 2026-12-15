@@ -66,3 +66,4 @@ one **Payment** can have many operations(one to many), so **Payment** gets updat
 **Payment_request** stores the idem keys so when it comes from ficmart we save and create a bank idem key to get authorize id, also save that in the **Payment_request**. Payment request is one to one, it is always generated for a new request.
 
 ![Payment gateway schema](Schema.PNG)
+
