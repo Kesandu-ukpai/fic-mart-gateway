@@ -23,9 +23,9 @@ CREATE TABLE payment_request(
     bank_key  TEXT UNIQUE NOT NULL,
     hashed_body TEXT NOT NULL,
     operation TEXT NOT NULL
-        CHECK(status in('AUTHORIZE', 'CAPTURE', 'VOID', 'REFUND')),
+        CHECK(operation in('AUTHORIZE', 'CAPTURE', 'VOID', 'REFUND')),
     status      TEXT DEFAULT 'IN_PROGRESS' NOT NULL
-        CHECK(status in('FAILED', 'SUCCESS')),
+        CHECK(status in('FAILED', 'SUCCESS', 'IN_PROGRESS')),
     response    TEXT ,
     created_at   TIMESTAMPTZ DEFAULT now() NOT NULL,
     UNIQUE(ficmart_key, operation)    
