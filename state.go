@@ -1,14 +1,22 @@
 package main
 
-const PENDING string = "PENDING"
-const AUTHORIZED string = "AUTHORIZED"
-const CAPTURED string = "CAPTURED"
-const REFUNDED string = "REFUNDED"
-const VOIDED string = "VOIDED"
-const FAILED string = "FAILED"
-const EXPIRED string = "EXPIRED"
+type State string
+type Action string
 
-const AUTHORIZE string = "AUTHORIZE"
-const CAPTURE string = "CAPTURE"
-const VOID string = "VOID"
-const REFUND string = "REFUND"
+const (
+	StateNone State = "NONE"
+	StatePending State = "PENDING"
+	StateAuthorized State = "AUTHORIZED"
+	StateCaptured State = "CAPTURED"
+	StateRefunded State = "REFUNDED"
+	StateVoided State = "VOIDED"
+	StateFailed State = "FAILED"
+	StateExpired State = "EXPIRED"
+)
+
+const (
+	ActionAuthorize State  = "AUTHORIZE"
+	ActionCapture State = "CAPTURE"
+	ActionVoid State = "VOID"
+	ActionRefund State = "REFUND"
+)
