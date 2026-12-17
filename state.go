@@ -15,8 +15,8 @@ const (
 )
 
 const (
-	ActionAuthorize State  = "AUTHORIZE"
-	ActionCapture State = "CAPTURE"
-	ActionVoid State = "VOID"
-	ActionRefund State = "REFUND"
+	ActionAuthori Action  = "AUTHORIZE"
+	ActionCapture Action = "CAPTURE"
+	ActionVoid Action = "VOID"
+	ActionRefund Action = "REFUND"
 )
