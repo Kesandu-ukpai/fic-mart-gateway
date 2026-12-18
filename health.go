@@ -6,12 +6,12 @@ package main
 
 import (
 	"io"
-	"net/http"
 	"log"
+	"net/http"
 )
 
-func (c Conns) healthChecker( w http.ResponseWriter, r *http.Request){
-	
+func (c Conns) healthChecker(w http.ResponseWriter, r *http.Request) {
+
 	check, cancel := context.WithTimeout(r.Context(), 2*time.Second)
 	defer cancel()
 
@@ -20,7 +20,6 @@ func (c Conns) healthChecker( w http.ResponseWriter, r *http.Request){
 		http.Error(w, "DATABASE UNAVAILABLE", http.StatusServiceUnavailable)
 		return
 	}
-	
-	
+
 	fmt.Fprintln(w, "ok")
 }
