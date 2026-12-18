@@ -22,17 +22,24 @@ const (
 )
 
 //If I am currently in State X, and Action Y happens, what new State do I move to?
-states := map[State]map[Action]State{
+var states = map[State]map[Action]State{
 	StateNone:{
 		ActionAuthorize: StatePending
 	},
 	StateAuthorized: {
-		ActionCapture: StateCaptured
+		ActionCapture: StateCaptured,
+		ActionVoid: StateVoided,
 	},
-	StateAuthorized: {
-		ActionVoid: StateVoided
-	}
 	StateCaptured: {
-		ActionRefund: StateRefunded
+		ActionRefund: StateRefunded,
+	},
+}
+
+func nextState(s State, a Action)(State, error){
+	value, ok := states[s][a]
+	if !ok{
+		var emptyState State
+		return emptyState, errors.New("State Not Available")
 	}
+	return value, nil
 }
